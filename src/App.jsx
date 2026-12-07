@@ -72,7 +72,15 @@ const WaIcon = () => (
 /* ─── DATA ───────────────────────────────────────────────────────────────── */
 const services = [
   {
-    id: 'ia', tag: 'INTELIGENCIA & RESPUESTA', title: 'Agentes IA Nativa',
+    id: 'geo', seg: 'Presencia Digital', tag: 'VISIBILIDAD & AUTORIDAD', title: 'Presencia & Contenido',
+    icon: <Megaphone size={20} />,
+    desc: 'Construimos tu presencia desde cero. Web profesional, Google Maps #1 y contenido mensual que atrae clientes sin pagar pauta.',
+    features: ['Página web optimizada para móvil','Google Maps y SEO local #1','Redes sociales gestionadas','Contenido mensual con IA','GEO — citado por ChatGPT y Gemini'],
+    before: 'No apareces en Google. Tus clientes te buscan y no te encuentran.',
+    after: 'Web activa + Google Maps #1 + contenido que trabaja solo.',
+  },
+  {
+    id: 'ia', seg: 'Automatización IA', tag: 'INTELIGENCIA & RESPUESTA', title: 'Agentes IA Nativa',
     icon: <BrainCircuit size={20} />,
     desc: 'Entrenamos cerebros digitales con el conocimiento de tu empresa. Agentes con razonamiento real que venden, califican leads y agendan citas 24/7.',
     features: ['Venta conversacional WhatsApp 24/7','Calificación automática de leads','Agendamiento autónomo en Calendly','Conexión directa a tu CRM'],
@@ -80,18 +88,10 @@ const services = [
     after: 'Agente IA responde en < 10 segundos, califica presupuesto y agenda la cita.',
   },
   {
-    id: 'geo', tag: 'VISIBILIDAD & AUTORIDAD', title: 'Contenido Orgánico & GEO',
-    icon: <Megaphone size={20} />,
-    desc: 'Cero dólares en anuncios. Posicionamiento omnicanal para liderar Google Y ser citado por ChatGPT, Claude y Gemini.',
-    features: ['GEO — Generative Engine Optimization','Posicionamiento SEO local #1','Contenido de alta retención viral','Copys persuasivos orientados al ROI'],
-    before: 'Dependes de pauta cara que se apaga cuando dejas de pagar.',
-    after: 'Eres citado como referente por IAs y buscadores sin costo de pauta.',
-  },
-  {
-    id: 'auto', tag: 'PROCESOS & PRODUCTIVIDAD', title: 'Automatización de Procesos',
+    id: 'auto', seg: 'Automatización IA', tag: 'PROCESOS & PRODUCTIVIDAD', title: 'Automatización de Procesos',
     icon: <Zap size={20} />,
-    desc: 'Conectamos todo tu software. CRM, pagos, bases de datos y comunicaciones trabajando en sintonía sin intervención humana.',
-    features: ['Flujos automatizados Make / Zapier','Sincronización de CRM','Alertas y webhooks en tiempo real','Métricas centralizadas automáticas'],
+    desc: 'Conectamos todo tu software. CRM, pagos, bases de datos y procesos financieros trabajando en sintonía sin intervención humana.',
+    features: ['Flujos automatizados Make / n8n','Procesos financieros y DIAN','Sincronización de CRM','Alertas y webhooks en tiempo real','Métricas centralizadas automáticas'],
     before: 'Tu equipo pierde el 40% del día copiando datos entre Excel, WhatsApp y correos.',
     after: 'Un lead entra, se crea en CRM, se genera factura y se notifica al equipo solo.',
   },
@@ -503,14 +503,34 @@ export default function App() {
             <span className="serif-accent">sin depender de ti.</span>
           </h1>
 
-          {/* Subheadline — corto, legible, 2 líneas */}
-          <p className="text-xl sm:text-2xl text-zinc-300 leading-relaxed max-w-2xl mx-auto mb-10 font-light">
-            Ventas, presencia digital y automatización con IA.<br className="hidden sm:block"/>
-            Tu operación trabaja 24/7. Sin anuncios. Sin contratar más.
+          {/* Subheadline */}
+          <p className="text-xl sm:text-2xl text-zinc-300 leading-relaxed max-w-2xl mx-auto mb-8 font-light">
+            Tu negocio en internet — o tus procesos en automático.<br className="hidden sm:block"/>
+            Con IA. En 15 días. Sin conocimientos técnicos.
           </p>
 
+          {/* Segment selector */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+            <button onClick={() => goto('problema')}
+              className="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[#BFFF00]/30 hover:bg-white/[0.07] transition-all group text-left">
+              <span className="text-xl leading-none shrink-0">🌐</span>
+              <div>
+                <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">No tengo presencia digital</p>
+                <p className="text-zinc-500 text-xs">Web · Redes · Google · Contenido</p>
+              </div>
+            </button>
+            <button onClick={() => goto('problema')}
+              className="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[#BFFF00]/30 hover:bg-white/[0.07] transition-all group text-left">
+              <span className="text-xl leading-none shrink-0">⚡</span>
+              <div>
+                <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">Quiero automatizar procesos</p>
+                <p className="text-zinc-500 text-xs">Chatbots · Agentes IA · Flujos automáticos</p>
+              </div>
+            </button>
+          </div>
+
           {/* CTAs — pill shape, grandes */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://calendly.com/veluz-acquisition/30min?hide_landing_page_details=1&primary_color=bfff00"
               target="_blank" rel="noopener noreferrer"
               className="cta-glow bg-[#BFFF00] hover:bg-[#d4ff40] text-black font-bold text-lg px-10 py-5 rounded-full transition-colors inline-flex items-center justify-center gap-2.5">
@@ -523,67 +543,93 @@ export default function App() {
             </a>
           </div>
 
-          {/* Micro-trust */}
-          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mb-4">
-            {['Implementación en 15 días','Sin conocimientos técnicos','ROI en 60 días'].map(t => (
-              <span key={t} className="flex items-center gap-2 text-sm text-zinc-400">
-                <CheckCircle2 size={14} className="text-[#BFFF00] shrink-0"/>{t}
-              </span>
-            ))}
-          </div>
-
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          I — INTEREST: EL PROBLEMA  ·  SECCIÓN BLANCA
+          I — ¿CUÁL ES TU CASO?  ·  SECCIÓN BLANCA
       ════════════════════════════════════════════════════════════════════ */}
       <section id="problema" className="relative py-20 lg:py-28 grid-bg-light" style={{background:'#f5faf0'}}>
         <div className="max-w-5xl mx-auto px-5 lg:px-8">
           <div ref={r2} className={`reveal text-center mb-14 ${v2?'visible':''}`}>
-            <p className="mono-dark mb-3">— ¿Te identificas?</p>
+            <p className="mono-dark mb-3">— ¿Cuál es tu caso?</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-[#0a1a05]">
-              Cada día sin sistema <span className="serif-dark">es dinero que se va.</span>
+              Dos realidades. <span className="serif-dark">Una solución.</span>
             </h2>
             <p className="text-zinc-500 text-base mt-4 max-w-xl mx-auto font-light">
-              La mayoría de negocios locales pierden clientes no por falta de calidad, sino por falta de infraestructura.
+              Dinos cuál te describe — Veluz tiene el sistema exacto para cada caso.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-            <div className={`reveal reveal-1 lift bg-white border border-red-100 rounded-2xl p-7 shadow-sm ${v2?'visible':''}`}>
-              <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center mb-5">
-                <AlertTriangle size={18} className="text-red-500" />
+          <div className="grid md:grid-cols-2 gap-6">
+
+            {/* Segmento 1 — Presencia Digital */}
+            <div className={`reveal reveal-1 bg-white border border-[rgba(0,0,0,0.07)] rounded-2xl p-8 shadow-sm flex flex-col gap-5 ${v2?'visible':''}`}>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-2xl shrink-0">🌐</div>
+                <div>
+                  <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-sky-500 mb-1">— Segmento 01</div>
+                  <h3 className="text-lg font-bold text-[#0a1a05] leading-snug">Tu negocio no existe en internet</h3>
+                </div>
               </div>
-              <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-red-400 mb-3">— Lo que vives hoy</div>
-              <ul className="space-y-3.5">
+              <p className="text-zinc-500 text-sm leading-relaxed">
+                Sin web ni redes, tus clientes no te encuentran — aunque seas el mejor en tu área.
+              </p>
+              <ul className="space-y-2.5 flex-1">
                 {[
-                  'Respondes manualmente y pierdes leads mientras duermes.',
-                  'No apareces en Google ni en los buscadores de IA.',
-                  'Tu equipo pierde horas en tareas que una IA haría sola.',
+                  'Dependes 100% del voz a voz',
+                  'No apareces en Google Maps ni búsquedas locales',
+                  'Sin web profesional ni presencia en redes',
+                  'Pierdes clientes frente a competidores con presencia digital',
                 ].map(t=>(
-                  <li key={t} className="flex gap-2.5 text-zinc-500 text-sm leading-relaxed">
-                    <XCircle size={15} className="text-red-400 shrink-0 mt-0.5"/>{t}
+                  <li key={t} className="flex gap-2.5 text-sm text-zinc-500 leading-relaxed">
+                    <XCircle size={14} className="text-red-400 shrink-0 mt-0.5"/>{t}
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className={`reveal reveal-2 lift bg-white border border-[#BFFF00]/30 rounded-2xl p-7 shadow-sm ${v2?'visible':''}`}>
-              <div className="w-10 h-10 rounded-xl bg-[#f0fce8] border border-[#BFFF00]/40 flex items-center justify-center mb-5">
-                <CheckCircle2 size={18} className="text-[#3d7a00]" />
+              <div className="bg-[#f0fce8] border border-[#BFFF00]/30 rounded-xl p-4">
+                <p className="text-[#1a2a0e] text-sm font-semibold mb-1.5">Veluz te construye el sistema desde cero:</p>
+                <p className="text-[#3d7a00] text-xs leading-relaxed">Web profesional · Google Maps · Redes gestionadas · Contenido mensual · SEO local</p>
               </div>
-              <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#3d7a00] mb-3">— Lo que pasa con Veluz</div>
-              <ul className="space-y-3.5">
+              <button onClick={() => goto('servicios')}
+                className="w-full bg-[#BFFF00] hover:bg-[#d4ff40] text-black font-semibold text-sm py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
+                Ver soluciones de presencia digital <ArrowRight size={14}/>
+              </button>
+            </div>
+
+            {/* Segmento 2 — Automatización */}
+            <div className={`reveal reveal-2 bg-white border border-[rgba(0,0,0,0.07)] rounded-2xl p-8 shadow-sm flex flex-col gap-5 ${v2?'visible':''}`}>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-2xl shrink-0">⚡</div>
+                <div>
+                  <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-amber-500 mb-1">— Segmento 02</div>
+                  <h3 className="text-lg font-bold text-[#0a1a05] leading-snug">Tus procesos te consumen el día</h3>
+                </div>
+              </div>
+              <p className="text-zinc-500 text-sm leading-relaxed">
+                Tu equipo pierde horas en tareas repetitivas que una IA haría sola, sin errores, 24/7.
+              </p>
+              <ul className="space-y-2.5 flex-1">
                 {[
-                  'Un agente IA responde en segundos y agenda la cita solo.',
-                  'Aparecer primero en Google y ser citado por ChatGPT.',
-                  'Tus procesos corren solos — tú te concentras en crecer.',
+                  'Respondes leads a mano y los pierdes mientras duermes',
+                  'Facturas, reportes o NITs se hacen en Excel sin automatizar',
+                  'No tienes chatbot que atienda y califique clientes solo',
+                  'Tus apps no se sincronizan — todo es copiar y pegar',
                 ].map(t=>(
-                  <li key={t} className="flex gap-2.5 text-[#1a2a0e] text-sm font-medium leading-relaxed">
-                    <CheckCircle size={15} className="text-[#3d7a00] shrink-0 mt-0.5"/>{t}
+                  <li key={t} className="flex gap-2.5 text-sm text-zinc-500 leading-relaxed">
+                    <XCircle size={14} className="text-red-400 shrink-0 mt-0.5"/>{t}
                   </li>
                 ))}
               </ul>
+              <div className="bg-[#f0fce8] border border-[#BFFF00]/30 rounded-xl p-4">
+                <p className="text-[#1a2a0e] text-sm font-semibold mb-1.5">Veluz automatiza tu operación completa:</p>
+                <p className="text-[#3d7a00] text-xs leading-relaxed">Chatbot WhatsApp 24/7 · Agentes IA · Flujos Make/n8n · Procesos financieros DIAN · CRM automático</p>
+              </div>
+              <button onClick={() => goto('servicios')}
+                className="w-full bg-white border border-[#BFFF00]/40 hover:bg-[#BFFF00] hover:text-black text-[#3d7a00] font-semibold text-sm py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                Ver soluciones de automatización <ArrowRight size={14}/>
+              </button>
             </div>
+
           </div>
         </div>
       </section>
@@ -695,10 +741,10 @@ export default function App() {
           <div ref={r4} className={`reveal text-center mb-12 ${v4?'visible':''}`}>
             <p className="mono-label mb-4" style={{fontSize:'9px'}}>— Lo que construimos contigo</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-4">
-              <span className="text-white">Elige lo que </span>
-              <span className="serif-accent">tu negocio necesita.</span>
+              <span className="text-white">Presencia digital </span>
+              <span className="serif-accent">o automatización.</span>
             </h2>
-            <p className="text-base text-zinc-400 max-w-md mx-auto font-light">Cada servicio es un sistema completo. Puedes empezar por uno o activarlos todos.</p>
+            <p className="text-base text-zinc-400 max-w-md mx-auto font-light">Cada servicio es un sistema completo. Empieza por el que tu negocio más necesita hoy.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {services.map((s, i) => {
@@ -706,12 +752,14 @@ export default function App() {
               return (
                 <div key={s.id}
                   className={`svc-card-new ${isFeatured ? 'featured' : ''} reveal reveal-${i+1} ${v4 ? 'visible' : ''}`}>
-                  {/* Icon + Tag row */}
+                  {/* Icon + Segment badge */}
                   <div className="flex items-start justify-between gap-3 mb-6">
                     <div className={`svc-icon-wrap ${isFeatured ? 'featured' : 'default'}`}>
                       <div className="text-[#BFFF00]">{s.icon}</div>
                     </div>
-                    <span className="mono-label text-right leading-relaxed shrink-0 pt-1" style={{opacity:0.45,fontSize:'7.5px',maxWidth:'100px'}}>{s.tag}</span>
+                    <span className={`inline-flex items-center gap-1 text-[8px] font-mono tracking-[0.16em] uppercase px-2.5 py-1 rounded-full border shrink-0 ${s.seg === 'Presencia Digital' ? 'text-sky-400 bg-sky-500/[0.08] border-sky-500/15' : 'text-[#BFFF00]/80 bg-[#BFFF00]/[0.07] border-[#BFFF00]/15'}`}>
+                      {s.seg === 'Presencia Digital' ? '🌐' : '⚡'} {s.seg}
+                    </span>
                   </div>
 
                   {/* Title & desc */}
