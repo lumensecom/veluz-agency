@@ -487,35 +487,32 @@ export default function App() {
       ════════════════════════════════════════════════════════════════════ */}
       <div style={{height:'88px'}} aria-hidden="true" />
 
-      <section id="hero-section" className="relative overflow-hidden min-h-[calc(100vh-88px)] flex items-center grid-bg">
+      <section id="hero-section" className="relative overflow-hidden flex items-center grid-bg">
         {/* Base mesh */}
         <div className="absolute inset-0 mesh-bg z-0" />
 
-        {/* Corner glow blobs — z-index 3 para quedar ENCIMA del overlay */}
-        <div className="absolute top-0 left-0 pointer-events-none" style={{width:'700px',height:'700px',background:'rgba(191,255,0,0.28)',borderRadius:'50%',filter:'blur(140px)',transform:'translate(-36%,-52%)',zIndex:3}}/>
-        <div className="absolute top-0 right-0 pointer-events-none" style={{width:'500px',height:'500px',background:'rgba(130,220,0,0.17)',borderRadius:'50%',filter:'blur(120px)',transform:'translate(32%,-15%)',zIndex:3}}/>
+        {/* Corner glow blobs */}
+        <div className="absolute top-0 left-0 pointer-events-none" style={{width:'580px',height:'580px',background:'rgba(191,255,0,0.22)',borderRadius:'50%',filter:'blur(130px)',transform:'translate(-38%,-54%)',zIndex:3}}/>
+        <div className="absolute top-0 right-0 pointer-events-none" style={{width:'420px',height:'420px',background:'rgba(130,220,0,0.13)',borderRadius:'50%',filter:'blur(110px)',transform:'translate(34%,-18%)',zIndex:3}}/>
 
-        {/* Central atmospheric glow — la fuente de luz detrás del texto */}
-        <div className="absolute pointer-events-none" style={{top:'28%',left:'50%',transform:'translateX(-50%)',width:'960px',height:'540px',background:'radial-gradient(ellipse at center,rgba(191,255,0,0.19) 0%,rgba(191,255,0,0.07) 38%,transparent 68%)',filter:'blur(55px)',borderRadius:'50%',zIndex:3}}/>
+        {/* Central atmospheric glow */}
+        <div className="absolute pointer-events-none" style={{top:'30%',left:'50%',transform:'translateX(-50%)',width:'900px',height:'460px',background:'radial-gradient(ellipse at center,rgba(191,255,0,0.13) 0%,rgba(191,255,0,0.05) 38%,transparent 68%)',filter:'blur(55px)',borderRadius:'50%',zIndex:3}}/>
 
-        {/* Overlay con centro mucho más transparente */}
         <div className="hero-overlay" />
 
         {/* Hero content */}
-        <div className="relative z-20 max-w-5xl mx-auto px-5 lg:px-8 py-16 lg:py-20 text-center w-full">
+        <div className="relative z-20 max-w-4xl mx-auto px-5 lg:px-8 pt-14 pb-16 lg:pt-18 lg:pb-24 text-center w-full">
 
-          {/* Badge con glow lime */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full mb-10"
-            style={{background:'rgba(191,255,0,0.08)',border:'1px solid rgba(191,255,0,0.24)',boxShadow:'0 0 24px rgba(191,255,0,0.1),inset 0 0 12px rgba(191,255,0,0.04)'}}>
-            <div className="flex gap-0.5 text-[#BFFF00]">
-              {[...Array(5)].map((_,i) => <Star key={i} size={12} fill="currentColor" stroke="none" />)}
-            </div>
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{color:'rgba(191,255,0,0.85)'}}>+20 negocios escalados · Colombia</span>
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+            style={{background:'rgba(191,255,0,0.07)',border:'1px solid rgba(191,255,0,0.2)'}}>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#BFFF00]" style={{boxShadow:'0 0 6px rgba(191,255,0,0.8)'}} />
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{color:'rgba(191,255,0,0.8)'}}>+20 negocios escalados · Colombia</span>
           </div>
 
-          {/* H1 — font-black + palabra animada con gradient text */}
-          <h1 className="text-5xl sm:text-[68px] md:text-[88px] lg:text-[112px] font-black tracking-tight leading-[0.95] mb-8">
-            <span className="block text-white mb-2">Tu negocio merece crecer</span>
+          {/* H1 */}
+          <h1 className="text-[38px] sm:text-[52px] md:text-[64px] lg:text-[76px] font-black tracking-tight leading-[0.95] mb-5">
+            <span className="block text-white">Tu negocio merece crecer</span>
             <span key={wordIdx} className="word-cycle" style={{
               display:'block',
               fontFamily:"'Instrument Serif',Georgia,serif",
@@ -529,52 +526,46 @@ export default function App() {
             }}>{words[wordIdx]}</span>
           </h1>
 
-          {/* Subheadline — más compacta */}
-          <p className="text-lg sm:text-xl text-zinc-400 leading-relaxed max-w-lg mx-auto mb-8 font-light">
-            Tu negocio en internet — o tus procesos en automático.<br className="hidden sm:block"/>
-            Con IA. En 15 días. Sin conocimientos técnicos.
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-md mx-auto mb-8 font-light">
+            Presencia digital o automatización con IA —<br className="hidden sm:block"/>
+            implementado en 15 días, sin conocimientos técnicos.
           </p>
 
-          {/* Segment pills */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
-            <button onClick={() => goto('problema')}
-              className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:border-[#BFFF00]/35 hover:bg-white/[0.07] transition-all group text-left">
-              <span className="text-xl leading-none shrink-0">🌐</span>
-              <div>
-                <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">No tengo presencia digital</p>
-                <p className="text-zinc-500 text-xs mt-0.5">Web · Redes · Google · Contenido</p>
-              </div>
-            </button>
-            <button onClick={() => goto('problema')}
-              className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:border-[#BFFF00]/35 hover:bg-white/[0.07] transition-all group text-left">
-              <span className="text-xl leading-none shrink-0">⚡</span>
-              <div>
-                <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">Quiero automatizar procesos</p>
-                <p className="text-zinc-500 text-xs mt-0.5">Chatbots · Agentes IA · Flujos automáticos</p>
-              </div>
-            </button>
-          </div>
-
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
             <a href="https://calendly.com/veluz-acquisition/30min?hide_landing_page_details=1&primary_color=bfff00"
               target="_blank" rel="noopener noreferrer"
-              className="cta-glow bg-[#BFFF00] hover:bg-[#d4ff40] text-black font-bold text-lg px-10 py-5 rounded-full transition-colors inline-flex items-center justify-center gap-2.5">
-              Agenda tu diagnóstico gratis <ArrowRight size={18} />
+              className="cta-glow bg-[#BFFF00] hover:bg-[#d4ff40] text-black font-bold text-base px-8 py-4 rounded-full transition-colors inline-flex items-center justify-center gap-2">
+              Agenda diagnóstico gratis <ArrowRight size={16} />
             </a>
             <a href="https://wa.me/573125923915?text=Hola%20Veluz,%20quiero%20informaci%C3%B3n"
               target="_blank" rel="noopener noreferrer"
-              className="bg-[#25D366] hover:bg-[#20bb5a] text-white font-bold text-lg px-9 py-5 rounded-full transition-colors inline-flex items-center justify-center gap-2.5">
-              <WaIcon /> WhatsApp directo
+              className="bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.12] text-white font-semibold text-base px-8 py-4 rounded-full transition-all inline-flex items-center justify-center gap-2">
+              <WaIcon /> WhatsApp
             </a>
           </div>
 
-        </div>
+          {/* Segment pills — below CTAs, smaller */}
+          <div className="flex flex-col sm:flex-row gap-2 justify-center">
+            <button onClick={() => goto('problema')}
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] hover:border-[#BFFF00]/25 hover:bg-white/[0.05] transition-all group text-left">
+              <span className="text-base leading-none shrink-0">🌐</span>
+              <div>
+                <p className="text-zinc-300 text-xs font-medium group-hover:text-[#BFFF00] transition-colors">Sin presencia digital</p>
+                <p className="text-zinc-600 text-[11px] mt-0.5">Web · Redes · Google</p>
+              </div>
+            </button>
+            <button onClick={() => goto('problema')}
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] hover:border-[#BFFF00]/25 hover:bg-white/[0.05] transition-all group text-left">
+              <span className="text-base leading-none shrink-0">⚡</span>
+              <div>
+                <p className="text-zinc-300 text-xs font-medium group-hover:text-[#BFFF00] transition-colors">Quiero automatizar</p>
+                <p className="text-zinc-600 text-[11px] mt-0.5">IA · Chatbots · Flujos</p>
+              </div>
+            </button>
+          </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 scroll-hint flex flex-col items-center gap-1.5">
-          <div className="w-px h-10 rounded-full" style={{background:'linear-gradient(to bottom,transparent,rgba(255,255,255,0.22))'}}/>
-          <ChevronDown size={13} style={{color:'rgba(255,255,255,0.22)'}}/>
         </div>
       </section>
 
