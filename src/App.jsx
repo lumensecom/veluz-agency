@@ -174,7 +174,7 @@ const integrations = [
   { name: 'Sheets', c: '#0f9d58' },
 ];
 
-const words = ['con IA.', 'en automático.', 'sin límites.', 'sin anuncios.'];
+const words = ['con IA.', 'en automático.', 'sin límites.', '24/7.'];
 const logo = 'https://res.cloudinary.com/ydxi3lng/image/upload/q_auto/f_auto/v1783814504/Remove_black_background_from_image_202607111430-removebg-preview_kxhi8m.png';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -356,8 +356,8 @@ export default function App() {
         .mobile-menu{position:fixed;inset:0;z-index:200;background:#030710;transform:translateX(100%);transition:transform 420ms cubic-bezier(0.77,0,0.175,1);}
         .mobile-menu.open{transform:translateX(0);}
 
-        /* ── Hero overlay ── */
-        .hero-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 50%,transparent 0%,rgba(3,7,16,0.4) 60%,rgba(3,7,16,0.95) 100%),linear-gradient(180deg,rgba(3,7,16,0.25) 0%,transparent 30%,transparent 65%,rgba(3,7,16,1) 100%);}
+        /* ── Hero overlay — centro transparente para que los glows brillen ── */
+        .hero-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 110% 90% at 50% 42%,transparent 0%,rgba(3,7,16,0.08) 48%,rgba(3,7,16,0.85) 100%),linear-gradient(180deg,rgba(3,7,16,0.12) 0%,transparent 22%,transparent 65%,rgba(3,7,16,1) 100%);}
 
         /* ── Integration badges ── */
         .int-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:100px;white-space:nowrap;transition:all 220ms ease;}
@@ -403,6 +403,14 @@ export default function App() {
         ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(191,255,0,0.25);border-radius:2px;}
 
         @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+        /* ── Animated word cycle ── */
+        @keyframes wordIn{0%{opacity:0;transform:translateY(18px);}12%{opacity:1;transform:translateY(0);}82%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-10px);}}
+        .word-cycle{animation:wordIn 2.8s ease-in-out forwards;}
+
+        /* ── Hero scroll hint ── */
+        @keyframes scrollPulse{0%,100%{opacity:0.25;transform:translateY(0);}50%{opacity:0.55;transform:translateY(6px);}}
+        .scroll-hint{animation:scrollPulse 2.4s ease-in-out infinite;}
 
         /* ── Mobile touch improvements ── */
         @media(max-width:640px){
@@ -480,56 +488,74 @@ export default function App() {
       <div style={{height:'88px'}} aria-hidden="true" />
 
       <section id="hero-section" className="relative overflow-hidden min-h-[calc(100vh-88px)] flex items-center grid-bg">
+        {/* Base mesh */}
         <div className="absolute inset-0 mesh-bg z-0" />
-        {/* Chispa-style glow blobs */}
-        <div className="absolute top-0 left-0 pointer-events-none" style={{width:'560px',height:'560px',background:'rgba(191,255,0,0.20)',borderRadius:'50%',filter:'blur(130px)',transform:'translate(-32%,-48%)',zIndex:1}}/>
-        <div className="absolute -top-8 right-0 pointer-events-none" style={{width:'380px',height:'380px',background:'rgba(120,210,0,0.13)',borderRadius:'50%',filter:'blur(110px)',transform:'translate(28%,-8%)',zIndex:1}}/>
+
+        {/* Corner glow blobs — z-index 3 para quedar ENCIMA del overlay */}
+        <div className="absolute top-0 left-0 pointer-events-none" style={{width:'700px',height:'700px',background:'rgba(191,255,0,0.28)',borderRadius:'50%',filter:'blur(140px)',transform:'translate(-36%,-52%)',zIndex:3}}/>
+        <div className="absolute top-0 right-0 pointer-events-none" style={{width:'500px',height:'500px',background:'rgba(130,220,0,0.17)',borderRadius:'50%',filter:'blur(120px)',transform:'translate(32%,-15%)',zIndex:3}}/>
+
+        {/* Central atmospheric glow — la fuente de luz detrás del texto */}
+        <div className="absolute pointer-events-none" style={{top:'28%',left:'50%',transform:'translateX(-50%)',width:'960px',height:'540px',background:'radial-gradient(ellipse at center,rgba(191,255,0,0.19) 0%,rgba(191,255,0,0.07) 38%,transparent 68%)',filter:'blur(55px)',borderRadius:'50%',zIndex:3}}/>
+
+        {/* Overlay con centro mucho más transparente */}
         <div className="hero-overlay" />
 
         {/* Hero content */}
-        <div className="relative z-20 max-w-4xl mx-auto px-5 lg:px-8 py-16 lg:py-20 text-center w-full">
+        <div className="relative z-20 max-w-5xl mx-auto px-5 lg:px-8 py-16 lg:py-20 text-center w-full">
 
-          {/* Badge de prueba social */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] mb-8">
+          {/* Badge con glow lime */}
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full mb-10"
+            style={{background:'rgba(191,255,0,0.08)',border:'1px solid rgba(191,255,0,0.24)',boxShadow:'0 0 24px rgba(191,255,0,0.1),inset 0 0 12px rgba(191,255,0,0.04)'}}>
             <div className="flex gap-0.5 text-[#BFFF00]">
-              {[...Array(5)].map((_,i) => <Star key={i} size={11} fill="currentColor" stroke="none" />)}
+              {[...Array(5)].map((_,i) => <Star key={i} size={12} fill="currentColor" stroke="none" />)}
             </div>
-            <span className="mono-label" style={{letterSpacing:'0.16em',fontSize:'10px'}}>+20 negocios escalados en Colombia</span>
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{color:'rgba(191,255,0,0.85)'}}>+20 negocios escalados · Colombia</span>
           </div>
 
-          {/* H1 — grande y directo, como AgendaPro */}
-          <h1 className="text-5xl sm:text-6xl md:text-[78px] lg:text-[96px] font-bold tracking-tight leading-[1.0] mb-6">
-            <span className="block text-white">Tu negocio merece crecer</span>
-            <span className="serif-accent">sin depender de ti.</span>
+          {/* H1 — font-black + palabra animada con gradient text */}
+          <h1 className="text-5xl sm:text-[68px] md:text-[88px] lg:text-[112px] font-black tracking-tight leading-[0.95] mb-8">
+            <span className="block text-white mb-2">Tu negocio merece crecer</span>
+            <span key={wordIdx} className="word-cycle" style={{
+              display:'block',
+              fontFamily:"'Instrument Serif',Georgia,serif",
+              fontStyle:'italic',
+              fontWeight:400,
+              letterSpacing:'-0.01em',
+              background:'linear-gradient(130deg,#BFFF00 0%,#ecff88 48%,#BFFF00 100%)',
+              WebkitBackgroundClip:'text',
+              WebkitTextFillColor:'transparent',
+              backgroundClip:'text',
+            }}>{words[wordIdx]}</span>
           </h1>
 
-          {/* Subheadline */}
-          <p className="text-xl sm:text-2xl text-zinc-300 leading-relaxed max-w-2xl mx-auto mb-8 font-light">
+          {/* Subheadline — más compacta */}
+          <p className="text-lg sm:text-xl text-zinc-400 leading-relaxed max-w-lg mx-auto mb-8 font-light">
             Tu negocio en internet — o tus procesos en automático.<br className="hidden sm:block"/>
             Con IA. En 15 días. Sin conocimientos técnicos.
           </p>
 
-          {/* Segment selector */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+          {/* Segment pills */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
             <button onClick={() => goto('problema')}
-              className="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[#BFFF00]/30 hover:bg-white/[0.07] transition-all group text-left">
+              className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:border-[#BFFF00]/35 hover:bg-white/[0.07] transition-all group text-left">
               <span className="text-xl leading-none shrink-0">🌐</span>
               <div>
                 <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">No tengo presencia digital</p>
-                <p className="text-zinc-500 text-xs">Web · Redes · Google · Contenido</p>
+                <p className="text-zinc-500 text-xs mt-0.5">Web · Redes · Google · Contenido</p>
               </div>
             </button>
             <button onClick={() => goto('problema')}
-              className="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[#BFFF00]/30 hover:bg-white/[0.07] transition-all group text-left">
+              className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:border-[#BFFF00]/35 hover:bg-white/[0.07] transition-all group text-left">
               <span className="text-xl leading-none shrink-0">⚡</span>
               <div>
                 <p className="text-white text-sm font-semibold group-hover:text-[#BFFF00] transition-colors">Quiero automatizar procesos</p>
-                <p className="text-zinc-500 text-xs">Chatbots · Agentes IA · Flujos automáticos</p>
+                <p className="text-zinc-500 text-xs mt-0.5">Chatbots · Agentes IA · Flujos automáticos</p>
               </div>
             </button>
           </div>
 
-          {/* CTAs — pill shape, grandes */}
+          {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://calendly.com/veluz-acquisition/30min?hide_landing_page_details=1&primary_color=bfff00"
               target="_blank" rel="noopener noreferrer"
@@ -543,6 +569,12 @@ export default function App() {
             </a>
           </div>
 
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 scroll-hint flex flex-col items-center gap-1.5">
+          <div className="w-px h-10 rounded-full" style={{background:'linear-gradient(to bottom,transparent,rgba(255,255,255,0.22))'}}/>
+          <ChevronDown size={13} style={{color:'rgba(255,255,255,0.22)'}}/>
         </div>
       </section>
 
